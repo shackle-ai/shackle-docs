@@ -1,0 +1,75 @@
+site_name: ShackleAI Documentation
+site_url: https://shackle-ai.github.io/shackle-docs
+site_description: Enterprise-grade async-first AI agent orchestration framework
+site_author: ShackleAI
+
+repo_name: shackle-ai/shackle-docs
+repo_url: https://github.com/shackle-ai/shackle-docs
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - search.highlight
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Concepts:
+      - Agents: concepts/agents.md
+      - Voyages: concepts/voyages.md
+      - Fleets: concepts/fleets.md
+      - Tools: concepts/tools.md
+  - Examples:
+      - Overview: examples/index.md
+      - "01: Research Writer": examples/01_research_writer.md
+      - "02: Parallel Analysis": examples/02_parallel_analysis.md
+      - "03: Hierarchical Fleet": examples/03_hierarchical_fleet.md
+  - Reference:
+      - CLI Commands: cli/commands.md
+      - YAML Workflow: yaml/reference.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false          # CRITICAL: Never show source code
+            show_root_heading: true
+            show_bases: false           # Don't reveal class hierarchy
+            members_order: source
+            show_signature_annotations: true
+            separate_signature: true
